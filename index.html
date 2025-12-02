@@ -1,0 +1,29 @@
+xml
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Персональные заметки</title>
+</head>
+<body>
+  <h3>Ваши личные заметки:</h3>
+  <textarea id="notes" rows="10" cols="50" placeholder="Введите заметки здесь..."></textarea>
+
+  <script>
+    let userKey = localStorage.getItem('userKey');
+    if (!userKey) {
+      userKey = 'user_' + Math.random().toString(36).substring(2, 15);
+      localStorage.setItem('userKey', userKey);
+    }
+
+    const STORAGE_KEY = 'notes_' + userKey;
+    const notesArea = document.getElementById('notes');
+
+    notesArea.value = localStorage.getItem(STORAGE_KEY) || '';
+
+    notesArea.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY, notesArea.value);
+    });
+  </script>
+</body>
+</html>
